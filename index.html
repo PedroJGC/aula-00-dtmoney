@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DT Money</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/styles.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <img src="src/assets/Logo.svg" alt="DT Money" class="logo-icon" />
+        </div>
+        <button class="new-transaction-button" onclick="openModal()">
+          Nova transação
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-container">
+      <div class="summary-card">
+        <header>
+          <span>Entradas</span>
+          <img
+            src="src/assets/arrowUp.svg"
+            alt="Entradas"
+            class="summary-icon"
+          />
+        </header>
+        <strong id="income-total">R$ 17.400,00</strong>
+      </div>
+
+      <div class="summary-card">
+        <header>
+          <span>Saídas</span>
+          <img
+            src="src/assets/arrowDown.svg"
+            alt="Saídas"
+            class="summary-icon"
+          />
+        </header>
+        <strong id="outcome-total">R$ 1.259,00</strong>
+      </div>
+
+      <div class="summary-card total">
+        <header>
+          <span>Total</span>
+          <img src="src/assets/dollar.svg" alt="Total" class="summary-icon" />
+        </header>
+        <strong id="total-balance">R$ 16.141,00</strong>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="transactions-container">
+      <!-- Search Form -->
+      <form class="search-form" onsubmit="searchTransactions(event)">
+        <input
+          type="text"
+          placeholder="Busque uma transação"
+          id="search-input"
+        />
+        <button type="submit" class="search-button">
+          <img src="src/assets/glass.svg" alt="Buscar" class="search-icon" />
+          Buscar
+        </button>
+      </form>
+
+      <!-- Transactions Table -->
+      <table class="transactions-table">
+        <tbody id="transactions-tbody">
+          <!-- Transactions will be inserted here by JavaScript -->
+        </tbody>
+      </table>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="pagination-button">
+          <img src="src/assets/before.svg" alt="Próxima" class="arrow-icon" />
+        </button>
+        <button class="pagination-button active">1</button>
+        <button class="pagination-button">2</button>
+        <button class="pagination-button">3</button>
+        <button class="pagination-button">
+          <img src="src/assets/next.svg" alt="Próxima" class="arrow-icon" />
+        </button>
+      </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-content">
+        <h2 class="modal-title">Nova transação</h2>
+        <button class="close-button" onclick="closeModal()">
+          <img src="src/assets/exit.svg" alt="Fechar" class="close-icon" />
+        </button>
+
+        <form class="modal-form" onsubmit="addTransaction(event)">
+          <input
+            type="text"
+            placeholder="Descrição"
+            id="description-input"
+            required
+          />
+          <input
+            type="number"
+            placeholder="Preço"
+            id="price-input"
+            step="0.01"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Categoria"
+            id="category-input"
+            required
+          />
+
+          <div class="transaction-type">
+            <button
+              type="button"
+              class="transaction-type-button income"
+              data-type="income"
+              onclick="selectTransactionType('income')"
+            >
+              <img
+                src="src/assets/arrowUp.svg"
+                alt="Entrada"
+                class="transaction-icon"
+              />
+              Entrada
+            </button>
+
+            <button
+              type="button"
+              class="transaction-type-button outcome"
+              data-type="outcome"
+              onclick="selectTransactionType('outcome')"
+            >
+              <img
+                src="src/assets/arrowDown.svg"
+                alt="Saída"
+                class="transaction-icon"
+              />
+              Saída
+            </button>
+          </div>
+
+          <button type="submit" class="submit-button">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="src/scripts/scripts.js"></script>
+  </body>
+</html>
